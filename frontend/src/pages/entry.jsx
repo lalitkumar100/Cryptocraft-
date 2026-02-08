@@ -1,8 +1,12 @@
+import { useNavigate } from 'react-router-dom'
 import React, { useState, useEffect } from 'react';
+
+
 
 export default function CryptoCraftEntry() {
   const [stars, setStars] = useState([]);
   const [loaded, setLoaded] = useState(false);
+  const navigate = useNavigate()
 
   useEffect(() => {
     setLoaded(true);
@@ -64,14 +68,17 @@ export default function CryptoCraftEntry() {
         {/* Feature tags */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           {['Encryption', 'Decryption', 'Steganography', 'Hash Functions', 'Digital Signatures'].map((feature, index) => (
-            <span
-              key={feature}
-              className="px-4 py-2 bg-slate-800/80 backdrop-blur-sm border border-teal-500/30 rounded-full text-sm text-teal-300 hover:bg-teal-500/20 hover:border-teal-400 transition-all duration-300 cursor-default shadow-lg"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              {feature}
-            </span>
-          ))}
+  <span
+    key={feature}
+    onClick={() => feature === 'Steganography' && navigate('/steganography')}
+    className={`px-4 py-2 bg-slate-800/80 backdrop-blur-sm border border-teal-500/30 rounded-full text-sm text-teal-300 hover:bg-teal-500/20 hover:border-teal-400 transition-all duration-300 shadow-lg ${
+      feature === 'Steganography' ? 'cursor-pointer' : 'cursor-default'
+    }`}
+    style={{ animationDelay: `${index * 100}ms` }}
+  >
+    {feature}
+  </span>
+))}
         </div>
 
         {/* Footer note */}
